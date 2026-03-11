@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #6366f1;
+  --accent: #a855f7;
+  --bg-dark: #080808;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+@layer base {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display tracking-tight font-semibold;
+  }
+}
+
+.glass-card {
+  @apply bg-dark-surface backdrop-blur-md border border-dark-border;
+}
+
+.glass-nav {
+  @apply bg-[#080808]/70 backdrop-blur-xl border-b border-white/5;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+}
+
+.btn-premium {
+  @apply relative overflow-hidden px-6 py-3 rounded-full font-medium transition-all duration-300;
+  @apply bg-primary hover:bg-primary-hover text-white shadow-lg shadow-primary/20 hover:shadow-primary/40;
+  @apply hover:scale-[1.02] active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply relative overflow-hidden px-6 py-3 rounded-full font-medium transition-all duration-300;
+  @apply bg-white/5 hover:bg-white/10 text-white border border-white/10;
+  @apply hover:scale-[1.02] active:scale-[0.98];
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f1f1f;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2d2d2d;
+}
